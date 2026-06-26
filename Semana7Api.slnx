@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Semana7Api.Api/Semana7Api.Api.csproj" />
+    <Project Path="src/Semana7Api.Application/Semana7Api.Application.csproj" />
+    <Project Path="src/Semana7Api.Domain/Semana7Api.Domain.csproj" />
+    <Project Path="src/Semana7Api.Infrastructure/Semana7Api.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Semana7Api.Tests/Semana7Api.Tests.csproj" />
+  </Folder>
+</Solution>

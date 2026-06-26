@@ -1,0 +1,62 @@
+@baseUrl = http://localhost:5121
+
+### Obtener token CSRF
+# @name csrf
+GET {{baseUrl}}/api/csrf/token
+
+### Login
+# @name login
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "nombreUsuario": "admin",
+  "password": "Admin123!"
+}
+
+### Estado de sesión
+GET {{baseUrl}}/api/auth/status
+
+### Listar usuarios
+GET {{baseUrl}}/api/usuarios
+
+### Crear usuario
+POST {{baseUrl}}/api/usuarios
+Content-Type: application/json
+X-XSRF-TOKEN: {{csrf.response.body.token}}
+
+{
+  "nombreUsuario": "nuevo.usuario",
+  "password": "Password1!",
+  "rol": "Usuario",
+  "activo": true
+}
+
+### Actualizar usuario
+PUT {{baseUrl}}/api/usuarios/2
+Content-Type: application/json
+X-XSRF-TOKEN: {{csrf.response.body.token}}
+
+{
+  "nombreUsuario": "maria.garcia",
+  "password": "",
+  "rol": "Usuario",
+  "activo": true
+}
+
+### Eliminar usuario
+DELETE {{baseUrl}}/api/usuarios/6
+X-XSRF-TOKEN: {{csrf.response.body.token}}
+
+### Logout
+POST {{baseUrl}}/api/auth/logout
+X-XSRF-TOKEN: {{csrf.response.body.token}}
+
+### Login con credenciales inválidas (401)
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "nombreUsuario": "admin",
+  "password": "incorrecta"
+}
